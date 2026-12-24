@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVEHUNT | アクティブ100% 雑談・通話・寝落ちコミュニティ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel + Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        surface: '#0f0f12',
+                        surfaceLight: '#18181f',
+                        crimson: '#e11d48',
+                        crimsonDark: '#be123c',
+                        gold: '#d4af37',
+                        goldLight: '#f59e0b',
+                    },
+                    boxShadow: {
+                        'crimson-glow': '0 0 36px -6px rgba(225, 29, 72, 0.55)',
+                        'gold-glow': '0 0 28px -6px rgba(212, 175, 55, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gradients & Glassmorphism */
+        .bg-crimson-gradient {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+        }
+        .bg-crimson-gold {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 60%, #d4af37 100%);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-crimson-gradient {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-header {
+            background: rgba(9, 9, 11, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .card-surface {
+            background: linear-gradient(180deg, rgba(24, 24, 31, 0.85) 0%, rgba(15, 15, 18, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-surface:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+        /* Floating Animation for Hero Icon */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+        .animate-float {
+            animation: float 4.5s ease-in-out infinite;
+        }
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Disabled State for Pre-join CTA */
+        .btn-disabled {
+            pointer-events: none;
+            opacity: 0.35;
+            filter: grayscale(85%);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-100 font-sans antialiased selection:bg-crimson selection:text-white overflow-x-hidden">
+
+    <!-- ==========================================
+         1. Header / Navigation Bar
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full shrink-0 p-[2px] bg-gradient-to-br from-goldLight via-gold to-crimsonDark shadow-crimson-glow group-hover:scale-105 transition-transform">
+                        <img src="https://lh3.googleusercontent.com/gg/AATV_T6f2d9m8wcbla15skbtMA0bDSCdvQBlsiZ8vQZAbxvBt9fXGb1z1e4OkLUHmDDcZDQ0WGWzuJf_L2I-iZCg5B5TMbS7_67tvPgpGlJDwVlF3Una5ZOY6wQ3TlL6ERxRj1KtQyyoOwJppg7r5vW6cVdpAa10wqXV5NwJKzVnP9uMY6mX783D6m-JDkR9PRSPE8Af7bazMXSuuBE4tWxCSD0qml9igqJI96D3068joRFpLH_4m1vAdNeqqDDd8RpMshEq33grAyaZ_gtZeSThH48a7H2eBIoESQ"
+                             alt="LOVEHUNT サーバーアイコン"
+                             onerror="this.onerror=null;this.src='https://placehold.co/120x120/0f0f12/d4af37?text=LH';"
+                             class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-serif text-xl font-extrabold tracking-widest text-white">LOVE<span class="text-gold-gradient">HUNT</span></span>
+                        <span class="text-[10px] font-medium text-gray-400 tracking-widest mt-1">EST. 2025.11.11</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#features" class="hover:text-goldLight transition-colors">特徴</a>
+                    <a href="#welcome" class="hover:text-goldLight transition-colors">来て欲しい人</a>
+                    <a href="#scenes" class="hover:text-goldLight transition-colors">こんな時にどうぞ</a>
+                    <a href="#join" class="hover:text-goldLight transition-colors">加入前チェック</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://discord.gg/MXBUegNJ8N" target="_blank" rel="noopener noreferrer"
+                       class="px-6 py-2.5 text-sm font-bold text-white bg-crimson-gradient rounded-full shadow-crimson-glow hover:scale-105 transition-all flex items-center gap-2 border border-white/10">
+                        <i data-lucide="message-square" class="w-4 h-4 text-goldLight"></i>
+                        <span>参加する</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="メニューを開く" class="md:hidden p-2.5 rounded-xl text-gray-300 hover:bg-surfaceLight transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-white/10 px-4 pt-3 pb-6 shadow-2xl">
+            <nav class="flex flex-col space-y-1 text-base font-medium text-gray-300 mb-5">
+                <a href="#features" class="mobile-link py-3 px-4 rounded-xl hover:bg-surfaceLight hover:text-goldLight transition-colors">特徴</a>
+                <a href="#welcome" class="mobile-link py-3 px-4 rounded-xl hover:bg-surfaceLight hover:text-goldLight transition-colors">来て欲しい人</a>
+                <a href="#scenes" class="mobile-link py-3 px-4 rounded-xl hover:bg-surfaceLight hover:text-goldLight transition-colors">こんな時にどうぞ</a>
+                <a href="#join" class="mobile-link py-3 px-4 rounded-xl hover:bg-surfaceLight hover:text-goldLight transition-colors">加入前チェック</a>
+            </nav>
+            <a href="https://discord.gg/MXBUegNJ8N" target="_blank" rel="noopener noreferrer"
+               class="w-full py-3.5 text-center text-sm font-bold text-white bg-crimson-gradient rounded-full shadow-crimson-glow flex items-center justify-center gap-2">
+                <i data-lucide="message-square" class="w-4 h-4 text-goldLight"></i>
+                <span>参加する</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. Hero Section
+    =========================================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Ambient Radial Glows -->
+        <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[680px] h-[440px] bg-crimson/20 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-[360px] h-[360px] bg-gold/15 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Large Circular Server Icon with Floating Animation & Glowing Ring -->
+            <div class="mx-auto w-36 h-36 sm:w-44 sm:h-44 mb-7 animate-float relative">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-br from-crimson/50 via-gold/30 to-crimsonDark/50 blur-2xl"></div>
+                <div class="relative w-full h-full rounded-full p-[3px] bg-gradient-to-br from-goldLight via-crimson to-gold shadow-crimson-glow">
+                    <img src="https://lh3.googleusercontent.com/gg/AATV_T6f2d9m8wcbla15skbtMA0bDSCdvQBlsiZ8vQZAbxvBt9fXGb1z1e4OkLUHmDDcZDQ0WGWzuJf_L2I-iZCg5B5TMbS7_67tvPgpGlJDwVlF3Una5ZOY6wQ3TlL6ERxRj1KtQyyoOwJppg7r5vW6cVdpAa10wqXV5NwJKzVnP9uMY6mX783D6m-JDkR9PRSPE8Af7bazMXSuuBE4tWxCSD0qml9igqJI96D3068joRFpLH_4m1vAdNeqqDDd8RpMshEq33grAyaZ_gtZeSThH48a7H2eBIoESQ"
+                         alt="LOVEHUNT サーバーアイコン"
+                         onerror="this.onerror=null;this.src='https://placehold.co/320x320/0f0f12/d4af37?text=LOVEHUNT';"
+                         class="w-full h-full rounded-full object-cover">
+                </div>
+            </div>
+
+            <!-- Open / Anniversary Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surfaceLight border border-gold/40 text-goldLight text-xs font-bold tracking-wider mb-5">
+                <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+                <span>2025.11.11 OPEN ‼</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-widest text-white mb-4">
+                LOVE<span class="text-gold-gradient">HUNT</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="text-lg sm:text-2xl font-black text-crimson-gradient tracking-wide mb-8">
+                アクティブ100%中毒サーバー / 入ったら最後、あなたも通話廃人!!
+            </p>
+
+            <!-- Stat Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-3xl mx-auto mb-10">
+                <span class="px-4 py-2 rounded-full bg-surface border border-white/10 text-xs sm:text-sm font-semibold text-gray-200 flex items-center gap-1.5">
+                    <i data-lucide="calendar" class="w-4 h-4 text-goldLight"></i>2025.11.11 OPEN ‼
+                </span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-white/10 text-xs sm:text-sm font-semibold text-gray-200 flex items-center gap-1.5">
+                    <i data-lucide="users" class="w-4 h-4 text-crimson"></i>メンバー約40名
+                </span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-white/10 text-xs sm:text-sm font-semibold text-gray-200 flex items-center gap-1.5">
+                    <i data-lucide="activity" class="w-4 h-4 text-goldLight"></i>同接ほぼ10人以上
+                </span>
+                <span class="px-4 py-2 rounded-full bg-surface border border-white/10 text-xs sm:text-sm font-semibold text-gray-200 flex items-center gap-1.5">
+                    <i data-lucide="zap" class="w-4 h-4 text-crimson"></i>面接なし・即VC参加可
+                </span>
+            </div>
+
+            <!-- Primary CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://discord.gg/MXBUegNJ8N" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-9 py-4 text-base font-bold text-white bg-crimson-gradient rounded-full shadow-crimson-glow hover:scale-105 transition-all flex items-center justify-center gap-2.5 border border-white/15">
+                    <i data-lucide="headphones" class="w-5 h-5 text-goldLight"></i>
+                    <span>今すぐDiscordに参加する</span>
+                    <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+                </a>
+                <a href="#join"
+                   class="w-full sm:w-auto px-8 py-4 text-base font-bold text-goldLight bg-surfaceLight border border-gold/30 rounded-full hover:bg-surface transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    <span>加入前セルフチェックへ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. Features Section
+    =========================================== -->
+    <section id="features" class="py-20 bg-surface/70 border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <p class="font-serif text-xs font-bold text-goldLight tracking-[0.2em] uppercase mb-2">Features</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">サーバーの特徴</h2>
+                <p class="text-sm text-gray-400">20歳以上の大人が気軽に集まって笑い合える、健全なコミュニティです。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                <!-- Card 1 -->
+                <div class="reveal card-surface rounded-3xl p-7 h-full flex flex-col hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/30 text-rose-400 flex items-center justify-center mb-5 shrink-0">
+                        <i data-lucide="moon" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2.5">24時間営業VC & 寝落ち無料</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow">
+                        朝から深夜までボイスチャンネルが稼働中。まったり通話も大歓迎です。
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal card-surface rounded-3xl p-7 h-full flex flex-col hover:-translate-y-1" style="transition-delay: 70ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/20 border border-gold/30 text-goldLight flex items-center justify-center mb-5 shrink-0">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2.5">面接なし・加入後即VC</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow">
+                        堅苦しい面接は一切なし。参加したらすぐにボイスチャンネルへ飛び込んで交流できます。
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="reveal card-surface rounded-3xl p-7 h-full flex flex-col hover:-translate-y-1" style="transition-delay: 140ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/30 text-rose-400 flex items-center justify-center mb-5 shrink-0">
+                        <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2.5">大人の雑談・ゲーム・作業</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow">
+                        日常の何気ない話からゲーム、作業通話まで。いつでも気軽に誰かと話せる居心地の良さがあります。
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="reveal card-surface rounded-3xl p-7 h-full flex flex-col hover:-translate-y-1" style="transition-delay: 210ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/20 border border-gold/30 text-goldLight flex items-center justify-center mb-5 shrink-0">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2.5">初心者大歓迎</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow">
+                        「ディスコードって美味しいの？」レベルでもOK。使い方が分からなくても優しくサポートします。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. Who We Welcome ("来て欲しい人")
+    =========================================== -->
+    <section id="welcome" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <p class="font-serif text-xs font-bold text-goldLight tracking-[0.2em] uppercase mb-2">Welcome</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">来て欲しい人</h2>
+                <p class="text-sm text-gray-400">ひとつでも当てはまったら、もうLOVEHUNTの仲間入りです。</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+                <div class="reveal card-surface rounded-2xl p-6 h-full flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-crimson/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base mb-1">20歳以上</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">お猿さんはお断り。大人同士で気持ちよく楽しめる方。</p>
+                    </div>
+                </div>
+
+                <div class="reveal card-surface rounded-2xl p-6 h-full flex items-start gap-4" style="transition-delay: 60ms;">
+                    <div class="w-10 h-10 rounded-xl bg-gold/20 text-goldLight flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="party-popper" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base mb-1">一緒に盛り上げてくれる人</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">笑うのが好き、みんなの輪に入って一緒に楽しみたい方。</p>
+                    </div>
+                </div>
+
+                <div class="reveal card-surface rounded-2xl p-6 h-full flex items-start gap-4" style="transition-delay: 120ms;">
+                    <div class="w-10 h-10 rounded-xl bg-crimson/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="mic" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base mb-1">おしゃべり好き</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">「話題？無限にあるだろ」な方、聞き上手な方も大歓迎。</p>
+                    </div>
+                </div>
+
+                <div class="reveal card-surface rounded-2xl p-6 h-full flex items-start gap-4 sm:col-span-2 lg:col-span-2" style="transition-delay: 180ms;">
+                    <div class="w-10 h-10 rounded-xl bg-gold/20 text-goldLight flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base mb-1">日本住み</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">宇宙住みは回線の都合でお断り。快適な通話環境でワイワイ話せる方。</p>
+                    </div>
+                </div>
+
+                <div class="reveal card-surface rounded-2xl p-6 h-full flex items-start gap-4" style="transition-delay: 240ms;">
+                    <div class="w-10 h-10 rounded-xl bg-crimson/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base mb-1">初心者歓迎</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Discordが初めてでも大丈夫。気軽に飛び込んでみてください。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. Interactive Usage Scene Quiz ("こんな時にどうぞ")
+    =========================================== -->
+    <section id="scenes" class="py-20 bg-surface/70 border-y border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <p class="font-serif text-xs font-bold text-goldLight tracking-[0.2em] uppercase mb-2">Interactive</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">こんな時にどうぞ</h2>
+                <p class="text-sm text-gray-400">今の気分を選んでみてください。あなたにぴったりの楽しみ方を提案します。</p>
+            </div>
+
+            <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-8 items-stretch">
+                <button type="button" onclick="selectScene('wall', this)" class="scene-btn card-surface rounded-2xl p-5 text-left h-full flex flex-col justify-center hover:border-goldLight">
+                    <span class="text-sm font-bold text-white leading-snug">暇すぎて壁と喋りそうな時</span>
+                </button>
+                <button type="button" onclick="selectScene('alone', this)" class="scene-btn card-surface rounded-2xl p-5 text-left h-full flex flex-col justify-center hover:border-goldLight">
+                    <span class="text-sm font-bold text-white leading-snug">誰にも構ってもらえない時</span>
+                </button>
+                <button type="button" onclick="selectScene('game', this)" class="scene-btn card-surface rounded-2xl p-5 text-left h-full flex flex-col justify-center hover:border-goldLight">
+                    <span class="text-sm font-bold text-white leading-snug">ゲームで心が折れた時</span>
+                </button>
+                <button type="button" onclick="selectScene('friends', this)" class="scene-btn card-surface rounded-2xl p-5 text-left h-full flex flex-col justify-center sm:col-span-2 lg:col-span-2 hover:border-goldLight">
+                    <span class="text-sm font-bold text-white leading-snug">友達？居たら来ないわこんなとこ</span>
+                </button>
+                <button type="button" onclick="selectScene('laugh', this)" class="scene-btn card-surface rounded-2xl p-5 text-left h-full flex flex-col justify-center hover:border-goldLight">
+                    <span class="text-sm font-bold text-white leading-snug">楽しいとかより先に笑いが止まらん</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Reaction Card -->
+            <div id="scene-result" class="hidden rounded-3xl bg-surfaceLight border border-gold/45 p-8 sm:p-10 text-center shadow-gold-glow transition-all">
+                <p class="font-serif text-xs font-bold text-goldLight tracking-widest uppercase mb-2">Recommended</p>
+                <h3 id="scene-result-title" class="text-xl sm:text-2xl font-black text-white mb-3"></h3>
+                <p id="scene-result-desc" class="text-sm text-gray-300 leading-relaxed max-w-xl mx-auto mb-7"></p>
+                <a href="https://discord.gg/MXBUegNJ8N" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-crimson-gradient text-white text-sm font-bold shadow-crimson-glow hover:scale-105 transition-all">
+                    <i data-lucide="message-square" class="w-4 h-4 text-goldLight"></i>
+                    <span>さっそくDiscordへ行く</span>
+                    <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. Pre-Join Self-Check Section ("加入前セルフチェック")
+            Strictly 3 checkboxes, NO disclaimer inside.
+    =========================================== -->
+    <section id="join" class="py-20">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal card-surface rounded-3xl p-7 sm:p-10 shadow-2xl">
+                <div class="text-center mb-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-goldLight font-serif text-[11px] font-bold tracking-widest uppercase">Pre-Join Check</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-3 mb-2">加入前セルフチェック</h2>
+                    <p class="text-sm text-gray-400">以下の3項目すべてにチェックを入れると、参加ボタンが有効になります。</p>
+                </div>
+
+                <div class="space-y-3.5 mb-8">
+                    <label class="flex items-center gap-4 p-4 rounded-2xl bg-obsidian/80 border border-white/10 cursor-pointer hover:border-goldLight/50 transition-colors">
+                        <input type="checkbox" class="join-check w-5 h-5 accent-crimson rounded shrink-0 cursor-pointer">
+                        <span class="text-sm font-medium text-gray-200"><strong class="text-white">20歳以上であること</strong></span>
+                    </label>
+                    <label class="flex items-center gap-4 p-4 rounded-2xl bg-obsidian/80 border border-white/10 cursor-pointer hover:border-goldLight/50 transition-colors">
+                        <input type="checkbox" class="join-check w-5 h-5 accent-crimson rounded shrink-0 cursor-pointer">
+                        <span class="text-sm font-medium text-gray-200"><strong class="text-white">日本在住で、一般的なマナーを守れること</strong></span>
+                    </label>
+                    <label class="flex items-center gap-4 p-4 rounded-2xl bg-obsidian/80 border border-white/10 cursor-pointer hover:border-goldLight/50 transition-colors">
+                        <input type="checkbox" class="join-check w-5 h-5 accent-crimson rounded shrink-0 cursor-pointer">
+                        <span class="text-sm font-medium text-gray-200"><strong class="text-white">仮メンバー期間が最長１週間あること</strong></span>
+                    </label>
+                </div>
+
+                <a id="checked-join-btn" href="https://discord.gg/MXBUegNJ8N" target="_blank" rel="noopener noreferrer"
+                   class="btn-disabled w-full py-4 rounded-full bg-crimson-gold text-white font-black text-base shadow-crimson-glow flex items-center justify-center gap-2 transition-all hover:scale-[1.02]">
+                    <i data-lucide="door-open" class="w-5 h-5 text-goldLight"></i>
+                    <span>LOVEHUNTのDiscordに参加する</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <p id="check-hint" class="text-center text-xs text-gray-400 mt-4">※3項目すべてにチェックを入れてください</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. Footer
+    =========================================== -->
+    <footer class="bg-surface border-t border-white/10 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full shrink-0 p-[1.5px] bg-gradient-to-br from-goldLight via-gold to-crimsonDark shadow-gold-glow">
+                        <img src="https://lh3.googleusercontent.com/gg/AATV_T6f2d9m8wcbla15skbtMA0bDSCdvQBlsiZ8vQZAbxvBt9fXGb1z1e4OkLUHmDDcZDQ0WGWzuJf_L2I-iZCg5B5TMbS7_67tvPgpGlJDwVlF3Una5ZOY6wQ3TlL6ERxRj1KtQyyoOwJppg7r5vW6cVdpAa10wqXV5NwJKzVnP9uMY6mX783D6m-JDkR9PRSPE8Af7bazMXSuuBE4tWxCSD0qml9igqJI96D3068joRFpLH_4m1vAdNeqqDDd8RpMshEq33grAyaZ_gtZeSThH48a7H2eBIoESQ"
+                             alt="LOVEHUNT サーバーアイコン"
+                             onerror="this.onerror=null;this.src='https://placehold.co/96x96/0f0f12/d4af37?text=LH';"
+                             class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-serif font-extrabold tracking-widest text-white text-base">LOVE<span class="text-gold-gradient">HUNT</span></span>
+                        <p class="text-[11px] text-gray-500">© 2025-2026 LOVEHUNT. All rights reserved.</p>
+                    </div>
+                </div>
+                <a href="https://discord.gg/MXBUegNJ8N" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-medium text-gray-400 hover:text-goldLight transition-colors flex items-center gap-1.5">
+                    <span>https://discord.gg/MXBUegNJ8N</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <!-- Exact Legal Disclaimer Text -->
+            <div class="pt-7 text-center max-w-3xl mx-auto">
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    当サーバー（LOVEHUNT）は名称にかかわらず、20歳以上の男女を対象とした健全な交流を目的とする場であり、運営による恋愛の推奨、斡旋等は一切行っておりません。
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Interactive Usage Scene Quiz
+        const sceneData = {
+            wall: {
+                title: '面白い大人たちがVCで待機中！',
+                desc: 'LOVEHUNTは同接ほぼ10人以上、面接なしで飛び込んでしょうもない話で思いっきり笑いましょう。'
+            },
+            alone: {
+                title: '今すぐ誰かとお話しよう',
+                desc: '誰にも構ってもらえない夜でも、24時間営業のVCがあるから安心。聞き専でまったり参加するところからでも大歓迎です。'
+            },
+            game: {
+                title: 'メンタル回復の特効薬はここの雑談',
+                desc: 'ゲームやリアルの理不尽な出来事も、笑いに変えてくれるメンバーが勢揃い！'
+            },
+            friends: {
+                title: 'その正直さ、LOVEHUNTの資質あり！',
+                desc: 'みんな似たような理由で迷い込んだ仲間です。気づいたら毎日の習慣になる居心地の良さをぜひ体感してください。'
+            },
+            laugh: {
+                title: 'ようこそ、通話廃人の沼へ！',
+                desc: '楽しいとかより先に笑いが止まらない雑談がここにはあります。入ったら最後、あなたもきっと毎日のように顔を出すはず。'
+            }
+        };
+
+        function selectScene(key, btnEl) {
+            document.querySelectorAll('.scene-btn').forEach(b => {
+                b.classList.remove('border-goldLight', 'bg-surfaceLight', 'shadow-gold-glow');
+            });
+            btnEl.classList.add('border-goldLight', 'bg-surfaceLight', 'shadow-gold-glow');
+
+            const box = document.getElementById('scene-result');
+            document.getElementById('scene-result-title').textContent = sceneData[key].title;
+            document.getElementById('scene-result-desc').textContent = sceneData[key].desc;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Pre-Join Self-Check (3 checkboxes)
+        const checks = document.querySelectorAll('.join-check');
+        const checkedJoinBtn = document.getElementById('checked-join-btn');
+        const checkHint = document.getElementById('check-hint');
+
+        checks.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const allChecked = Array.from(checks).every(item => item.checked);
+                if (allChecked) {
+                    checkedJoinBtn.classList.remove('btn-disabled');
+                    checkHint.textContent = '準備OK！下のボタンからDiscordに参加できます。';
+                    checkHint.classList.add('text-goldLight');
+                } else {
+                    checkedJoinBtn.classList.add('btn-disabled');
+                    checkHint.textContent = '※3項目すべてにチェックを入れてください';
+                    checkHint.classList.remove('text-goldLight');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
